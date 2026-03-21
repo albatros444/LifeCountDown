@@ -1,4 +1,4 @@
-//   /- don't need it code, but don't remove just in case
+//   /- don't need this code, but don't remove just in case
 //   format:  new Date(2023 + years, 0, 1);-   Jan 1, 2023 + years
 
 import EvilIcons from "@expo/vector-icons/EvilIcons";
@@ -6,6 +6,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useEffect, useState } from "react";
 import {
+  KeyboardAvoidingView,
   Platform,
   StyleSheet,
   TextInput,
@@ -115,20 +116,28 @@ export default function BirthdayAndDateInput({
         onPress={showDatePicker}
         style={{ justifyContent: "center" }}
       >
-        <View style={{ flexDirection: "row" }}>
+        <View style={styles.birthdayContainer}>
           <EvilIcons name="calendar" size={44} color="black" />
-          <ThemedText>Select your birthday</ThemedText>
+          <ThemedText type="subtitle">Select your birthday</ThemedText>
         </View>
       </TouchableOpacity>
-      <View style={{ flexDirection: "row", alignItems: "center" }}>
-        <TextInput
-          style={styles.textInput}
-          onChangeText={onAgeChange}
-          value={age}
-          placeholder={age.toString()}
-        />
-        <ThemedText style={{ marginLeft: 8 }}>Type age to count to</ThemedText>
-      </View>
+      <KeyboardAvoidingView
+        // style={styles.container}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20} // Adjust if needed
+      >
+        <View style={styles.ageContainer}>
+          <TextInput
+            style={styles.textInput}
+            onChangeText={onAgeChange}
+            value={age}
+            placeholder={age.toString()}
+          />
+          <ThemedText type="subtitle" style={{ marginLeft: 8 }}>
+            Type age to count to
+          </ThemedText>
+        </View>
+      </KeyboardAvoidingView>
       {showPicker && (
         <DateTimePicker
           value={birthday}
@@ -154,8 +163,25 @@ const styles = StyleSheet.create({
     height: 40,
     width: 50,
     marginBlock: 5,
+    paddingVertical: 6,
+    // includeFontPadding: false,
     borderWidth: 1,
     borderColor: "green",
+    fontSize: 20,
+    fontWeight: "semibold",
+    paddingLeft: 12,
     // backgroundColor: "red",
+  },
+  birthdayContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    // backgroundColor: "red",
+  },
+
+  ageContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    // backgroundColor: "blue",
   },
 });

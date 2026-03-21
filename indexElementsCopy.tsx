@@ -73,3 +73,6 @@
 //     </ThemedText>
 //   </ThemedView>
 // </ParallaxScrollView>
+
+
+https://expo.dev/artifacts/eas/31dTfCAiyvw5U2f7bzXeRK.aab
